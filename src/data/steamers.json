@@ -1,0 +1,5 @@
+{
+  "Built-in":   { "steam_power": 1.0, "recovery_speed": 1.0, "auto_steam": false },
+  "Standalone": { "steam_power": 1.25, "recovery_speed": 1.2, "auto_steam": false },
+  "AutoSteam":  { "steam_power": 1.15, "recovery_speed": 1.1, "auto_steam": true }
+}

@@ -1,0 +1,5 @@
+{
+  "Starter Burr": { "grind_rate": 1.0, "tail_control": 0.6, "consistency": 1.0, "auto_dose": false },
+  "Pro Burr":     { "grind_rate": 1.2, "tail_control": 0.75, "consistency": 1.1, "auto_dose": false },
+  "Auto Dose X":  { "grind_rate": 1.1, "tail_control": 0.8, "consistency": 1.15, "auto_dose": true }
+}

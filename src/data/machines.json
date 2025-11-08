@@ -1,0 +1,50 @@
+{
+  "Wood Machine I": {
+    "group_heads": 1,
+    "steam_wands": 1,
+    "auto_dose": false,
+    "auto_tamp": false,
+    "temp_stability": 1.0,
+    "shot_flow_rate": 1.0,
+    "steam_power": 1.0,
+    "recovery_speed": 1.0,
+    "grind_assist": 1.0,
+    "ui_hints": true
+  },
+  "Wood Machine II": {
+    "group_heads": 1,
+    "steam_wands": 1,
+    "auto_dose": false,
+    "auto_tamp": false,
+    "temp_stability": 1.0,
+    "shot_flow_rate": 1.0,
+    "steam_power": 1.0,
+    "recovery_speed": 1.0,
+    "grind_assist": 1.0,
+    "ui_hints": true
+  },
+  "Metal Machine I": {
+    "group_heads": 2,
+    "steam_wands": 1,
+    "auto_dose": false,
+    "auto_tamp": false,
+    "temp_stability": 1.1,
+    "shot_flow_rate": 1.1,
+    "steam_power": 1.15,
+    "recovery_speed": 1.1,
+    "grind_assist": 1.05,
+    "ui_hints": true
+  },
+  "Golden Machine I": {
+    "group_heads": 2,
+    "steam_wands": 2,
+    "auto_dose": true,
+    "auto_tamp": false,
+    "temp_stability": 1.15,
+    "shot_flow_rate": 1.15,
+    "steam_power": 1.25,
+    "recovery_speed": 1.2,
+    "grind_assist": 1.1,
+    "ui_hints": true
+  }
+}

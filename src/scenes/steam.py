@@ -16,10 +16,10 @@ class SteamThreePhaseScene(Scene):
       - temp_c: milk temperature (rises in phase 2, slight cool otherwise)
     """
 
-    def __init__(self, manager, on_finish):
+    def __init__(self, manager, on_finish, machine=None):
         self.manager = manager
         self.on_finish = on_finish
-
+        self.machine = machine  
         # fonts
         self.font_header = pygame.font.SysFont(TITLE_FONT_NAME, max(28, TITLE_FONT_SIZE - 16))
         self.font_ui = pygame.font.SysFont(TITLE_FONT_NAME, 24)
@@ -46,7 +46,7 @@ class SteamThreePhaseScene(Scene):
 
         # SUBMERGED dynamics
         self.BUBBLE_POP_K = 0.22  # multiplicative pop (fast when high, slow near zero)
-        self.TEMP_RISE    = 12.0  # °C/s while submerged (eased with heat_factor)
+        self.TEMP_RISE    = 12.0  # °C/s while submerged (eased with git init)
 
         # Cooling
         self.TEMP_COOL    = 2.5   # °C/s when not submerged
@@ -75,7 +75,22 @@ class SteamThreePhaseScene(Scene):
         self.BUBBLE_TARGET   = 0.15   # ideal final bubble level (smooth/creamy)
         self.BUBBLE_OK_LOW   = 0.08   # acceptable band lower bound
         self.BUBBLE_OK_HIGH  = 0.22   # acceptable band upper bound
+        
+        # NEW: apply machine tuning if provided
+        self.show_hints = True
+        if self.machine is not None:
+            adj = self.machine.adjust_steam_params({
+                "TEMP_RISE": self.TEMP_RISE,
+                "BUBBLE_POP_K": self.BUBBLE_POP_K,
+            })
+            self.TEMP_RISE = adj["TEMP_RISE"]
+            self.BUBBLE_POP_K = adj["BUBBLE_POP_K"]
 
+            # optional: tie on-screen helper to machine feature
+            if hasattr(self.machine, "spec"):
+                self.show_hints = bool(getattr(self.machine.spec, "ui_hints", True))
+
+                
     # ---------- scoring ----------
     def _score_air(self, a):
         # gentler bell-ish curve around AIR_IDEAL
@@ -83,12 +98,11 @@ class SteamThreePhaseScene(Scene):
         score = max(0.0, 100.0 - (dist * 100.0 * 1.6))
         if a < self.AIR_OK_LOW or a > self.AIR_OK_HIGH:
             score *= 0.8
+            
         return score
 
     def _score_bubbles(self, b):
-        """
-        Reward finishing near BUBBLE_TARGET (some foam left), penalize too low or too high.
-        """
+
         b = max(0.0, min(1.0, b))
         # distance from target
         dist = abs(b - self.BUBBLE_TARGET)
@@ -262,7 +276,7 @@ class SteamThreePhaseScene(Scene):
         elif self.phase == 'submerged':
             advisory = self.phase_time >= self.MIN_SUB_TIME
 
-        if advisory is not None:
+        if self.show_hints and advisory is not None:
             dot = self.font_ui.render("●" if advisory else "○", True,
                                     (40, 140, 80) if advisory else (150, 150, 150))
             s.blit(dot, (SCREEN_WIDTH//2 - dot.get_width()//2, y))

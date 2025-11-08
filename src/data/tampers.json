@@ -1,0 +1,5 @@
+{
+  "Manual":        { "pressure_assist": 1.0, "auto_tamp": false, "leveling_bonus": 0.0 },
+  "Spring Assist": { "pressure_assist": 1.15, "auto_tamp": false, "leveling_bonus": 0.05 },
+  "AutoTamp Pro":  { "pressure_assist": 1.3, "auto_tamp": true, "leveling_bonus": 0.1 }
+}

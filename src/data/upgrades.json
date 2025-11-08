@@ -1,0 +1,22 @@
+{
+  "grinder": {
+    "burr_upgrade":   {"cost": 180, "field": "consistency", "multiplier": 1.1, "max": 2},
+    "motor_upgrade":  {"cost": 160, "field": "grind_rate",  "multiplier": 1.15, "max": 2},
+    "auto_doser_mod": {"cost": 220, "field": "auto_dose",   "set": true, "max": 1}
+  },
+  "tamper": {
+    "spring_kit":     {"cost": 140, "field": "pressure_assist", "multiplier": 1.2, "max": 1},
+    "leveling_base":  {"cost": 120, "field": "leveling_bonus",  "add": 0.05, "max": 2},
+    "auto_module":    {"cost": 240, "field": "auto_tamp",       "set": true, "max": 1}
+  },
+  "steamer": {
+    "bigger_boiler":  {"cost": 260, "field": "steam_power",     "multiplier": 1.2, "max": 2},
+    "fast_recovery":  {"cost": 160, "field": "recovery_speed",  "multiplier": 1.15, "max": 2},
+    "auto_steam":     {"cost": 300, "field": "auto_steam",      "set": true, "max": 1}
+  },
+  "machine": {
+    "flow_control":   {"cost": 220, "field": "flow_control",    "set": true, "max": 1},
+    "pid":            {"cost": 250, "field": "temp_stability",  "multiplier": 1.15, "max": 1},
+    "second_group":   {"cost": 350, "field": "group_heads",     "add": 1, "max": 1}
+  }
+}
